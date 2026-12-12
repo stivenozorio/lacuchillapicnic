@@ -1,3 +1,269 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>La Cuchilla Picnic</title></head>
-<body><p>Próximamente.</p></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Cuchilla Picnic · El primer picnic de Manizales</title>
+  <meta name="description" content="La Cuchilla Picnic: el primer picnic de Manizales. Comida típica, café de nuestra finca, bar y eventos. Paintball, lisadero, museo y recorrido cafetero. ¡100% pet friendly!">
+  <meta name="theme-color" content="#2A1C15">
+  <meta property="og:title" content="La Cuchilla Picnic · El primer picnic de Manizales">
+  <meta property="og:description" content="Comida típica, café, bar y eventos en la montaña. 100% pet friendly.">
+  <meta property="og:image" content="https://lacuchillapicnic.digicyus.com/assets/img/picnic-campo.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/frames/f_001.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#inicio" aria-label="La Cuchilla Picnic, inicio">
+    <img src="assets/img/logo.webp" alt="" width="44" height="44">
+    <span>La Cuchilla <em>Picnic</em></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Principal">
+    <a href="#experiencias">Experiencias</a>
+    <a href="#carta">Carta</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a class="btn btn--sm btn--red" href="https://wa.me/573014304819?text=Hola%20La%20Cuchilla%20Picnic%2C%20quiero%20hacer%20una%20reserva" target="_blank" rel="noopener">Reservar</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main>
+<!-- ============ HERO (video con scroll) ============ -->
+<section class="hero" id="inicio" aria-label="Bienvenida">
+  <div class="hero__stage" id="heroStage">
+    <canvas class="hero__bg" id="heroBg" aria-hidden="true"></canvas>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="hero__eyebrow" data-from="0" data-to="0.12">Manizales · Caldas · Colombia</p>
+        <h1 class="hero__title" data-from="0.18" data-to="0.42">
+          El primer <span class="script">picnic</span> de Manizales
+        </h1>
+        <p class="hero__lead" data-from="0.38" data-to="0.6">
+          Comida típica cocinada en leña, café de nuestra finca, bar y eventos en plena montaña.
+          Paintball, lisadero, museo y recorrido cafetero. ¡Somos 100% pet friendly!
+        </p>
+        <div class="hero__cta" data-from="0.52" data-to="0.72">
+          <a class="btn btn--gold" href="#carta">Ver la carta</a>
+          <a class="btn btn--ghost" href="https://wa.me/573014304819?text=Hola%20La%20Cuchilla%20Picnic%2C%20quiero%20hacer%20una%20reserva" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero__frame">
+        <canvas class="hero__video" id="heroVideo" role="img" aria-label="Animación del logo de La Cuchilla Picnic sobre un picnic en el campo"></canvas>
+        <div class="hero__loader" id="heroLoader"><span></span></div>
+      </div>
+    </div>
+
+    <div class="hero__hint" id="heroHint" aria-hidden="true">
+      <span>Desliza</span>
+      <i></i>
+    </div>
+    <div class="hero__progress" aria-hidden="true"><b id="heroBar"></b></div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIAS ============ -->
+<section class="section experiences" id="experiencias">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">Vereda Cuchilla del Salado</p>
+      <h2>Un día entero <span class="script">en la montaña</span></h2>
+      <p>Ven a disfrutar un buen almuerzo, una tarde diferente o una celebración en familia, con la vista más bonita de Manizales.</p>
+    </header>
+
+    <div class="xp-grid">
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26h32a16 16 0 0 1-32 0Z"/><path d="M14 20c0-3 3-3 3-6s-3-3-3-6M24 20c0-3 3-3 3-6s-3-3-3-6M34 20c0-3 3-3 3-6s-3-3-3-6"/><path d="M6 26h36"/></svg>
+        <h3>Comida típica</h3>
+        <p>Bandeja paisa, sancocho en leña, fiambre campesino y cazuela montañera.</p>
+      </article>
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M34 21h3a5 5 0 0 1 0 10h-3"/><path d="M18 8c0 3 3 3 3 6M24 6c0 3 3 3 3 6"/></svg>
+        <h3>Café de nuestra finca</h3>
+        <p>Tintico campesino con agua de panela, carajillo, macana y más.</p>
+      </article>
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20l-2 14a8 8 0 0 1-16 0Z"/><path d="M24 30v10M16 40h16"/><path d="M15 15h18"/></svg>
+        <h3>Picnic Bar</h3>
+        <p>Cócteles, micheladas, granizados con licor y bebidas pa' tardear.</p>
+      </article>
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 28 14l12 26Z"/><path d="M28 14l4-6 4 3-4 6"/><circle cx="14" cy="14" r="2"/><circle cx="38" cy="8" r="1.5"/><circle cx="8" cy="26" r="1.5"/></svg>
+        <h3>Eventos</h3>
+        <p>Cumpleaños, cierres de año, primeras comuniones y reuniones con decoración.</p>
+      </article>
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="1.5"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6"/></svg>
+        <h3>Paintball</h3>
+        <p>Adrenalina entre los árboles para grupos, amigos y empresas.</p>
+      </article>
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12c10 0 14 24 36 24"/><path d="M6 18c10 0 14 24 36 24"/><path d="M6 12v6M42 36v6"/><circle cx="16" cy="10" r="3"/></svg>
+        <h3>Lisadero</h3>
+        <p>Deslízate por la montaña y vive la diversión de antes.</p>
+      </article>
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="10" ry="15" transform="rotate(30 24 24)"/><path d="M18 13c6 6 6 16 12 22"/></svg>
+        <h3>Museo y recorrido cafetero</h3>
+        <p>Conoce la historia que hay detrás de una taza de café.</p>
+      </article>
+      <article class="xp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="32" rx="8" ry="7"/><circle cx="12" cy="20" r="4"/><circle cx="36" cy="20" r="4"/><circle cx="19" cy="11" r="4"/><circle cx="29" cy="11" r="4"/></svg>
+        <h3>100% pet friendly</h3>
+        <p>Tu peludito también es bienvenido a disfrutar del picnic.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARTA ============ -->
+<section class="section menu" id="carta">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">Nueva temporada 2026 – 2027</p>
+      <h2>Nuestra <span class="script">carta</span></h2>
+      <p>Hecha con productos de nuestra finca y el sabor de la cocina de leña.</p>
+    </header>
+
+    <div class="menu__tabs" role="tablist" id="menuTabs" aria-label="Categorías de la carta"></div>
+    <div class="menu__panel" id="menuPanel" role="tabpanel" aria-live="polite"></div>
+
+    <div class="menu__foot reveal">
+      <button class="btn btn--outline" type="button" id="openCarta">Ver carta ilustrada</button>
+      <p class="menu__note">
+        Precios en pesos colombianos. La propina es un reconocimiento voluntario: sugerimos un 10% del valor del servicio y tú decides si la incluyes en la factura o si pagas una cuantía diferente. Los aportes se distribuyen entre el personal de cocina, bar y meseros.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENTOS ============ -->
+<section class="events" id="eventos">
+  <div class="events__bg" aria-hidden="true"></div>
+  <div class="wrap events__inner">
+    <div class="events__copy reveal">
+      <p class="kicker kicker--light">Empresas · Familias · Amigos</p>
+      <h2>Celebra <span class="script">diferente</span></h2>
+      <p>Cierres de año, cumpleaños, primeras comuniones, aniversarios y reuniones familiares con tradición, integración y mucho compañerismo. Nosotros nos encargamos de la comida, la decoración y las actividades.</p>
+      <ul class="events__list">
+        <li>Paquetes especiales para grupos</li>
+        <li>Decoraciones personalizadas</li>
+        <li>Paintball, lisadero y recorrido cafetero</li>
+        <li>Platos típicos disponibles para eventos</li>
+      </ul>
+      <a class="btn btn--gold" href="https://wa.me/573014304819?text=Hola%20La%20Cuchilla%20Picnic%2C%20quiero%20informaci%C3%B3n%20sobre%20paquetes%20para%20eventos" target="_blank" rel="noopener">Pedir paquete para mi evento</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section class="section location" id="ubicacion">
+  <div class="wrap location__grid">
+    <div class="location__info reveal">
+      <p class="kicker">Cómo llegar</p>
+      <h2>Te esperamos <span class="script">arriba</span></h2>
+      <address>
+        <strong>Vereda Cuchilla del Salado</strong><br>
+        Pueblito Manizaleño · Manizales, Caldas
+      </address>
+      <ul class="contact">
+        <li>
+          <span>WhatsApp y reservas</span>
+          <a href="https://wa.me/573014304819" target="_blank" rel="noopener">301 430 4819</a>
+        </li>
+        <li>
+          <span>Instagram</span>
+          <a href="https://www.instagram.com/lacuchillapicnicmzl/" target="_blank" rel="noopener">@lacuchillapicnicmzl</a>
+        </li>
+      </ul>
+      <div class="location__btns">
+        <a class="btn btn--red" href="https://www.google.com/maps/search/?api=1&query=La+Cuchilla+Picnic+Manizales" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a class="btn btn--outline" href="https://wa.me/573014304819?text=Hola%2C%20%C2%BFme%20pueden%20enviar%20la%20ubicaci%C3%B3n%3F" target="_blank" rel="noopener">Pedir ubicación</a>
+      </div>
+    </div>
+    <div class="location__map reveal">
+      <iframe title="Mapa de La Cuchilla Picnic" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=La%20Cuchilla%20Picnic%20Manizales&z=14&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <img src="assets/img/logo.webp" alt="Logo La Cuchilla Picnic" width="72" height="72" loading="lazy">
+      <div>
+        <strong>La Cuchilla Picnic</strong>
+        <p>Restaurante · Eventos · Experiencias<br>El lugar más montañero de Manizales</p>
+      </div>
+    </div>
+    <nav class="footer__nav" aria-label="Pie de página">
+      <a href="#experiencias">Experiencias</a>
+      <a href="#carta">Carta</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://www.instagram.com/lacuchillapicnicmzl/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg>
+      </a>
+      <a href="https://www.threads.net/@lacuchillapicnicmzl" target="_blank" rel="noopener" aria-label="Threads">
+        <svg viewBox="0 0 24 24"><path d="M16.5 11.2c-.4-3-2.3-4.4-4.6-4.4-2.8 0-4.6 2.1-4.6 5.2 0 3.3 2 5.4 4.9 5.4 2.6 0 4.4-1.6 4.4-3.6 0-2.2-2-3-4.3-2.9-1.9.1-3 1-3 2.2 0 1.1 1 1.8 2.3 1.8 2.3 0 3.4-2 3.3-5.1"/><path d="M12 21c-5 0-8.5-3.3-8.5-9S7 3 12 3c4.2 0 7 2.2 8 5.6"/></svg>
+      </a>
+      <a href="https://wa.me/573014304819" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8 18.8Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.1-1.4-2.5-2.5l.9-1-1-2Z" class="fill"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap footer__bottom">
+    <p>© <span id="year">2026</span> La Cuchilla Picnic · Manizales, Colombia</p>
+
+    <a class="madeby" href="https://digicyus.com" target="_blank" rel="noopener" aria-label="Hecho por digicyus.com">
+      <span class="madeby__border" aria-hidden="true"></span>
+      <span class="madeby__inner">
+        <span class="madeby__label">Hecho por</span>
+        <span class="madeby__brand">digicyus<span class="madeby__tld">.com</span></span>
+        <svg class="madeby__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </span>
+    </a>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a class="wa-float" href="https://wa.me/573014304819?text=Hola%20La%20Cuchilla%20Picnic" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.4Z"/></svg>
+</a>
+
+<!-- Visor de carta ilustrada -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Carta ilustrada" hidden>
+  <button class="lightbox__close" id="lbClose" aria-label="Cerrar">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Siguiente">›</button>
+</div>
+
+<script src="assets/menu.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
