@@ -14,30 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Instalar lftp
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-
-      # La Cuchilla Picnic: compara con lo que realmente hay en el servidor,
-      # así corrige cualquier archivo que se haya cargado mal.
+      # state-name propio: el registro de La Cuchilla quedó mezclado con el de Auténticas
+      # cuando ese sitio se subió por error a esta carpeta; con un registro nuevo
+      # la acción vuelve a subir todos los archivos de site/.
       - name: Subir La Cuchilla Picnic
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
-        run: |
-          umask 077
-          printf 'machine %s\nlogin %s\npassword %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > ~/.netrc
-          lftp -c "
-            set ftp:ssl-allow yes;
-            set ssl:verify-certificate no;
-            set ftp:passive-mode yes;
-            set net:max-retries 3;
-            set net:timeout 30;
-            open ftp://$FTP_SERVER;
-            mirror --reverse --verbose --parallel=4 --no-perms ./site/ ./$FTP_SERVER_DIR
-          "
-          rm -f ~/.netrc
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./site/
+          state-name: .ftp-deploy-cuchilla.json
 
       - name: Subir Auténticas
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
