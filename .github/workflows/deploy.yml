@@ -5,13 +5,29 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Este repositorio publica dos sitios, cada uno en su propia carpeta del hosting:
+#   site/        -> secreto FTP_SERVER_DIR (lacuchillapicnic.digicyus.com/)
+#   autenticas/  -> autenticas.digicyus.com/
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Subir sitio al hosting
+      # state-name propio: el registro de La Cuchilla quedó mezclado con el de Auténticas
+      # cuando ese sitio se subió por error a esta carpeta; con un registro nuevo
+      # la acción vuelve a subir todos los archivos de site/.
+      - name: Subir La Cuchilla Picnic
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./site/
+          state-name: .ftp-deploy-cuchilla.json
+
+      - name: Subir Auténticas
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
