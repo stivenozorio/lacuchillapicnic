@@ -110,8 +110,13 @@ p { margin: 0; }
 .hero__lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.3rem); color: var(--ink-2); max-width: 30em; margin-bottom: 32px; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
+.hero__frame {
+  --hero-h: min(calc(100vh - var(--top-h) - 64px), 880px);
+  height: var(--hero-h); width: calc(var(--hero-h) * 0.5625); flex: none;
+}
+@supports (height: 100svh) { .hero__frame { --hero-h: min(calc(100svh - var(--top-h) - 64px), 880px); } }
 .hero__media {
-  position: relative; height: min(calc(100svh - var(--top-h) - 64px), 880px); aspect-ratio: 9 / 16;
+  position: absolute; inset: 0;
   border-radius: 24px; overflow: hidden; background: var(--soft);
   box-shadow: 0 0 0 1px rgba(195,165,129,.7), 0 40px 80px -40px rgba(82,40,29,.45);
   transform: translateZ(0); /* capa propia: el canvas no repinta el resto de la página */
@@ -520,7 +525,7 @@ p { margin: 0; }
 .btn--red:hover::after { left: 120%; }
 
 @media (max-width: 899px) {
-  .hero__frame { order: -1; flex: 1 1 auto; min-height: 0; display: flex; width: 100%; align-self: stretch; }
+  .hero__frame { order: -1; flex: 1 1 auto; min-height: 0; height: auto; width: 100%; align-self: stretch; }
   .hero__frame::before { display: none; }
   .hero__frame { box-shadow: none; border-radius: 0; }
   .sprig--frame-a, .sprig--frame-b { display: none; }
@@ -559,10 +564,7 @@ p { margin: 0; }
   .hero__stage {
     display: flex; flex-direction: column; gap: 0; padding: var(--top-h) 0 0;
   }
-  .hero__media {
-    order: -1; flex: 1 1 auto; min-height: 0; width: 100%; height: auto; aspect-ratio: auto;
-    border-radius: 0 0 26px 26px; box-shadow: none;
-  }
+  .hero__media { border-radius: 0 0 26px 26px; box-shadow: none; }
   .hero__poster { object-position: 50% 42%; }
   .hero__copy { padding: 20px 20px calc(18px + env(safe-area-inset-bottom)); max-width: none; }
   .hero__copy .eyebrow { margin-bottom: 10px; font-size: .7rem; }
@@ -612,9 +614,11 @@ p { margin: 0; }
   .hero { height: auto; }
   .hero__stage { position: relative; min-height: 100svh; height: auto; }
   .hero__progress, .hero__hint { display: none; }
-  .hero__media { flex: none; height: 62svh; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .step.is-on { animation: none; }
   .madeby__ring::before, .madeby__brand, .hero__hint i::after { animation: none; }
   * { transition-duration: .01ms !important; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 899px) {
+  .hero__frame { flex: none; height: 62vh; }
 }
